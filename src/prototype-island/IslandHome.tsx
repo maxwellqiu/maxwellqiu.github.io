@@ -1,12 +1,13 @@
 // PROTOTYPE, throw away or promote after the owner compares it with the live
 // terminal-style homepage. Same content (src/data/site.ts), animal-island-ui look.
-import { useEffect, useState, type ReactNode } from 'react';
+// The motion is original island-style art (clouds, leaves, a talking avatar);
+// nothing is copied from any existing game.
+import { useEffect, useState, type KeyboardEvent, type ReactNode } from 'react';
 import 'animal-island-ui/style';
 import {
   Avatar,
   Background,
   Card,
-  CodeBlock,
   Cursor,
   Divider,
   Footer,
@@ -31,109 +32,131 @@ const linkIcon: Record<string, ReactNode> = {
   Email: <MailIcon size={18} color="currentColor" />,
 };
 
-// The pytest run: lines are revealed one by one, and each "." marks one
-// featured card as passed. Reduced motion shows the finished run at once.
-const finalLines = [
-  '$ pytest featured/',
-  `collected ${featured.length} items`,
-  `featured/ ${'.'.repeat(featured.length)}`,
-  `${featured.length} passed in 0.42s`,
+// What the avatar says. Click the bubble (or press Enter) for the next line.
+const lines = [
+  "Hi! I'm Maxwell.",
+  person.headline,
+  `I'm based in ${person.location}. My projects and research are just below.`,
 ];
 
-function usePytestRun() {
-  const [lines, setLines] = useState<string[]>(finalLines);
-  const [passed, setPassed] = useState(featured.length);
+const leaves = [
+  { left: '8%', delay: '0s', dur: '15s', hue: '#8ac68a' },
+  { left: '27%', delay: '6s', dur: '18s', hue: '#e59266' },
+  { left: '52%', delay: '2.5s', dur: '16s', hue: '#d1da49' },
+  { left: '71%', delay: '9s', dur: '17s', hue: '#8ac68a' },
+  { left: '90%', delay: '4s', dur: '14s', hue: '#f7cd67' },
+];
 
+function Leaf({ color }: { color: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22">
+      <path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16Z" fill={color} stroke="#794f27" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M5 19 15 9" stroke="#794f27" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function useReducedMotion() {
+  const [reduce, setReduce] = useState(false);
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let cancelled = false;
-    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
-    setLines(['$ ']);
-    setPassed(0);
-    (async () => {
-      await wait(900);
-      const cmd = 'pytest featured/';
-      for (let i = 1; i <= cmd.length && !cancelled; i++) {
-        setLines([`$ ${cmd.slice(0, i)}`]);
-        await wait(50);
-      }
-      await wait(300);
-      if (cancelled) return;
-      setLines([finalLines[0], finalLines[1], 'featured/ ']);
-      for (let i = 1; i <= featured.length && !cancelled; i++) {
-        await wait(450);
-        setLines([finalLines[0], finalLines[1], `featured/ ${'.'.repeat(i)}`]);
-        setPassed(i);
-      }
-      await wait(350);
-      if (!cancelled) setLines(finalLines);
-    })();
-    return () => {
-      cancelled = true;
-    };
+    setReduce(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }, []);
-
-  // Always render 4 lines so the block keeps its height while the run plays.
-  const padded = [...lines, '', '', '', ''].slice(0, finalLines.length);
-  return { code: padded.join('\n'), passed };
+  return reduce;
 }
 
 export default function IslandHome() {
-  const { code, passed } = usePytestRun();
+  const reduce = useReducedMotion();
+  const [step, setStep] = useState(0);
+  const [typed, setTyped] = useState(false);
+  const [hop, setHop] = useState(false);
+
+  const next = () => {
+    setTyped(false);
+    setStep((s) => (s + 1) % lines.length);
+  };
+  const onBubbleKey = (e: KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      next();
+    }
+  };
+  const jump = () => {
+    if (reduce) return;
+    setHop(false);
+    requestAnimationFrame(() => setHop(true));
+  };
 
   return (
     <Cursor>
       <div className="isl-page">
-      <Background type="default" className="isl-band">
-        <header className="isl-top">
-          <a className="isl-home" href="/">{person.name}</a>
-          <nav aria-label="Main">
-            <a className="isl-pill isl-pill--on" href="/prototype-island">Home</a>
-            <a className="isl-pill" href="/projects">Projects</a>
-          </nav>
-        </header>
+        <Background type="default" className="isl-band">
+          <div className="isl-scene" aria-hidden="true">
+            <span className="isl-cloud isl-cloud--a" />
+            <span className="isl-cloud isl-cloud--b" />
+            <span className="isl-cloud isl-cloud--c" />
+            {leaves.map((l) => (
+              <span key={l.left} className="isl-leaf" style={{ left: l.left, animationDelay: l.delay, animationDuration: l.dur }}>
+                <span className="isl-leaf-sway"><Leaf color={l.hue} /></span>
+              </span>
+            ))}
+          </div>
 
-        <div className="isl-main isl-main--hero">
-          <Card className="isl-hero">
-            <Avatar src="/avatar.jpg" alt={`Cartoon portrait of ${person.name}`} size={168} />
-            <div className="isl-hero-text">
-              <Title size="large" color="app-teal">{person.name}</Title>
-              <p className="isl-headline">
-                <Typewriter speed={45}>{person.headline}</Typewriter>
-              </p>
-              <div className="isl-tags">
-                <Tag color="app-teal">test automation</Tag>
-                <Tag color="app-blue">LLM evaluation</Tag>
-                <Tag color="purple">machine learning</Tag>
-                <span className="isl-where"><MapPinIcon size={18} color="currentColor" /> {person.location}</span>
-              </div>
-              <div className="isl-links">
-                {person.links.map((link) => (
-                  <a key={link.label} className="isl-pill isl-pill--link" href={link.href}>
-                    {linkIcon[link.label]} {link.label}
-                  </a>
-                ))}
+          <header className="isl-top">
+            <a className="isl-home" href="/">{person.name}</a>
+            <nav aria-label="Main">
+              <a className="isl-pill isl-pill--on" href="/prototype-island">Home</a>
+              <a className="isl-pill" href="/projects">Projects</a>
+            </nav>
+          </header>
+
+          <div className="isl-main isl-main--hero">
+            <h1 className="isl-sr">{person.name}</h1>
+            <div className="isl-stage">
+              <button type="button" className="isl-char" onClick={jump} aria-label="Make the avatar jump">
+                <span className={hop ? 'isl-char-body isl-char-body--hop' : 'isl-char-body'} onAnimationEnd={() => setHop(false)}>
+                  <Avatar src="/avatar.jpg" alt={`Cartoon portrait of ${person.name}`} size={176} />
+                </span>
+                <span className="isl-char-shadow" />
+              </button>
+
+              <div className="isl-talk">
+                <div className="isl-bubble" role="button" tabIndex={0} onClick={next} onKeyDown={onBubbleKey} aria-label="Next line">
+                  <div className="isl-nametag"><Title size="small" color="app-yellow" variant="ribbon">Maxwell</Title></div>
+                  <p className="isl-sr" aria-live="polite">{lines[step]}</p>
+                  <p className="isl-says" aria-hidden="true">
+                    <Typewriter key={step} speed={38} autoPlay={!reduce} onDone={() => setTyped(true)}>
+                      {lines[step]}
+                    </Typewriter>
+                  </p>
+                  <span className={typed || reduce ? 'isl-next isl-next--on' : 'isl-next'} />
+                </div>
+
+                <div className="isl-tags">
+                  <Tag color="app-teal">test automation</Tag>
+                  <Tag color="app-blue">LLM evaluation</Tag>
+                  <Tag color="purple">machine learning</Tag>
+                  <span className="isl-where"><MapPinIcon size={18} color="currentColor" /> {person.location}</span>
+                </div>
+                <div className="isl-links">
+                  {person.links.map((link) => (
+                    <a key={link.label} className="isl-pill isl-pill--link" href={link.href}>
+                      {linkIcon[link.label]} {link.label}
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
-          </Card>
-        </div>
-        <Divider type="ocean-wave" />
-      </Background>
+          </div>
+          <Divider type="ocean-wave" animated={!reduce} />
+        </Background>
 
         <main className="isl-main">
-
           <section>
             <Title color="app-yellow">Featured</Title>
-            <CodeBlock code={code} copyable={false} style={{ marginTop: 20 }} />
             <div className="isl-cards">
-              {featured.map((p, i) => (
+              {featured.map((p) => (
                 <Card key={p.title} hoverable className="isl-card">
-                  <div className="isl-card-head">
-                    <span className="isl-source">{p.source}</span>
-                    <span className={i < passed ? 'isl-pass isl-pass--on' : 'isl-pass'}>
-                      <Tag color="app-green" variant="solid" size="small">passed</Tag>
-                    </span>
-                  </div>
+                  <span className="isl-source">{p.source}</span>
                   <h3>{p.title}</h3>
                   <p>{p.summary}</p>
                   <div className="isl-tags">
