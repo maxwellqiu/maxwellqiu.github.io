@@ -40,7 +40,8 @@ const linkIcon: Record<string, ReactNode> = {
   Email: <MailIcon size={18} color="currentColor" />,
 };
 
-// What the avatar says. Click the bubble (or press Enter) for the next line.
+// What the avatar says. Lines advance on their own (paused while the pointer or
+// keyboard focus is on the bubble); a click or Enter skips to the next line.
 const lines = [
   "Hi! I'm Maxwell.",
   person.headline,
@@ -68,6 +69,17 @@ export default function IslandHome() {
   const [step, setStep] = useState(0);
   const [typed, setTyped] = useState(false);
   const [hop, setHop] = useState(false);
+  const [paused, setPaused] = useState(false);
+
+  // Auto-advance: hold each finished line for a moment, then show the next one.
+  useEffect(() => {
+    if (!typed || paused || reduce) return;
+    const t = setTimeout(() => {
+      setTyped(false);
+      setStep((s) => (s + 1) % lines.length);
+    }, 2600);
+    return () => clearTimeout(t);
+  }, [typed, paused, reduce, step]);
 
   const next = () => {
     setTyped(false);
@@ -127,9 +139,20 @@ export default function IslandHome() {
               </span>
 
               <div className="isl-talk">
-                <div className="isl-bubble" role="button" tabIndex={0} onClick={next} onKeyDown={onBubbleKey} aria-label="Next line">
+                <div
+                  className="isl-bubble"
+                  role="button"
+                  tabIndex={0}
+                  onClick={next}
+                  onKeyDown={onBubbleKey}
+                  onMouseEnter={() => setPaused(true)}
+                  onMouseLeave={() => setPaused(false)}
+                  onFocus={() => setPaused(true)}
+                  onBlur={() => setPaused(false)}
+                  aria-label="Next line"
+                >
                   <div className="isl-nametag"><Title size="small" color="app-yellow" variant="ribbon">Maxwell</Title></div>
-                  <p className="isl-sr" aria-live="polite">{lines[step]}</p>
+                  <p className="isl-sr">{lines.join(' ')}</p>
                   <p className="isl-says" aria-hidden="true">
                     <Typewriter key={step} speed={38} autoPlay={!reduce} onDone={() => setTyped(true)}>
                       {lines[step]}
