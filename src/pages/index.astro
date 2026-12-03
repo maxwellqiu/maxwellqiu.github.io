@@ -9,7 +9,7 @@ const homePapers = papers.filter((p) => p.status !== 'working paper');
 
 <Base title={person.name} description={person.headline}>
   <section class="hero">
-    <img src="/profile.jpg" alt={person.name} width="200" height="200" />
+    <img src="/avatar.svg" alt={`Pixel-art portrait of ${person.name}`} width="200" height="200" />
     <div>
       <h1>{person.name}</h1>
       <p class="headline">{person.headline}</p>
@@ -42,7 +42,7 @@ const homePapers = papers.filter((p) => p.status !== 'working paper');
     gap: 40px;
     align-items: start;
   }
-  .hero img { width: 200px; height: 200px; object-fit: cover; display: block; }
+  .hero img { width: 200px; height: 200px; display: block; image-rendering: pixelated; border: 1px solid var(--green-dim); }
   h1 { color: var(--green); font-size: 28px; margin: 0 0 6px; }
   .headline { font-size: 24px; line-height: 1.35; margin: 8px 0 6px; font-weight: 600; }
   .focus { font-family: var(--mono); font-size: 14px; color: var(--muted); margin: 0 0 4px; }
