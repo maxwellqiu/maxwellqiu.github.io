@@ -1,41 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import PaperList from '../components/PaperList.astro';
-import { person, featured, papers, otherProjects } from '../data/site';
-
-const aiWork = featured.filter((p) => p.source === 'professional work');
+import ProjectsPage from '../island/ProjectsPage';
+import { person } from '../data/site';
 ---
 
 <Base title={`Projects | ${person.name}`} description="AI systems, evaluation work, research papers and ML projects.">
-  <h1 class="page-title">Projects</h1>
-
-  <section>
-    <h2 class="section-title">## AI systems and evaluation</h2>
-    <p class="intro">Work done in a professional role. The code is not public, so these describe what I built and how I checked it.</p>
-    <div class="cards two">
-      {aiWork.map((project) => <ProjectCard project={project} />)}
-    </div>
-  </section>
-
-  <section>
-    <h2 class="section-title">## research</h2>
-    <PaperList papers={papers} detailed />
-  </section>
-
-  <section>
-    <h2 class="section-title">## other ML projects</h2>
-    <div class="cards two">
-      {otherProjects.map((project) => <ProjectCard project={project} />)}
-    </div>
-  </section>
+  <ProjectsPage client:load />
 </Base>
-
-<style>
-  .page-title { color: var(--green); font-size: 28px; margin: 0 0 40px; }
-  .intro { color: var(--muted); margin: -8px 0 20px; max-width: 70ch; }
-  .cards.two { grid-template-columns: repeat(2, 1fr); }
-  @media (max-width: 860px) {
-    .cards.two { grid-template-columns: 1fr; }
-  }
-</style>

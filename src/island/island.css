@@ -1,5 +1,5 @@
-/* PROTOTYPE styles around animal-island-ui components. Tokens only, no raw colours
-   except where the library has no token. */
+/* Site styles around animal-island-ui components. Follows the animal-island-ui-style
+   hard rules: --animal-* tokens only, library easing, no shadows on cards. */
 body { margin: 0; background: var(--animal-bg-color); }
 .isl-page { min-height: 100vh; background: var(--animal-bg-color); }
 .isl-band { position: relative; overflow: hidden; padding-bottom: 0; }
@@ -35,6 +35,11 @@ body { margin: 0; background: var(--animal-bg-color); }
 .isl-card p { margin: 0; font-size: 15px; line-height: 1.6; flex: 1; }
 .isl-text-link { color: var(--animal-primary-color-active); font-weight: 800; }
 
+.isl-cards--two { grid-template-columns: repeat(2, 1fr); }
+.isl-intro { max-width: 70ch; margin: 18px 0 0; line-height: 1.6; }
+.isl-note { margin: 4px 0 0; line-height: 1.6; max-width: 80ch; }
+.isl-page-head { padding: 8px 0 12px; }
+.isl-page-head p { font-size: 18px; font-weight: 600; margin: 18px 0 0; max-width: 60ch; }
 .isl-papers { display: grid; gap: 16px; margin-top: 24px; }
 .isl-paper { display: flex !important; flex-direction: column; gap: 6px; align-items: flex-start; }
 .isl-venue { margin: 0; opacity: 0.8; }
