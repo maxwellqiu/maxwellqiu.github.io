@@ -9,7 +9,7 @@ export const person = {
   location: 'Montreal, QC',
   links: [
     { label: 'GitHub', href: 'https://github.com/maxwellqiu' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/wenyang-qiu-671277127/' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/wenyangmaxwellqiu/' },
     { label: 'Email', href: 'mailto:maxwell.qiu@queensu.ca' },
   ],
 };
