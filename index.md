@@ -56,7 +56,7 @@ I'm based in **Montreal, QC**, holding a B.A. in Joint Major Data Science from *
 <div style="background: #16213e; border: 1px solid #2a2a4a; border-left: 3px solid #63b3ed; border-radius: 8px; padding: 1.25rem;">
   <div style="font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.1em; color: #63b3ed; margin-bottom: 0.5rem;">MIT Vogelsberger Lab · 2024</div>
   <div style="font-weight: 700; margin-bottom: 0.5rem;">Breast Cancer Probability Prediction</div>
-  <div style="font-size: 0.88em; color: #a0a0b0;">Applied SVR, polynomial regression, and shallow NNs on a 100,000-population WHO dataset. Built A/B testing frameworks that <strong style="color:#eaeaea;">increased user engagement by 12%</strong>.</div>
+  <div style="font-size: 0.88em; color: #a0a0b0;">Applied SVR, polynomial regression, and shallow NNs on a 100,000-population WHO dataset.</div>
 </div>
 
 </div>
@@ -140,7 +140,6 @@ I'm based in **Montreal, QC**, holding a B.A. in Joint Major Data Science from *
 ---
 
 <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
-  <a href="/resume/" class="btn btn--primary"><i class="fas fa-file-alt"></i> View My Resume</a>
-  <a href="/projects/" class="btn btn--outline"><i class="fas fa-code"></i> See My Projects</a>
+  <a href="/projects/" class="btn btn--primary"><i class="fas fa-code"></i> See My Projects</a>
   <a href="/contact/" class="btn btn--outline"><i class="fas fa-envelope"></i> Get In Touch</a>
 </div>

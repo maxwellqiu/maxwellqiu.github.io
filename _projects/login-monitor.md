@@ -33,6 +33,5 @@ With large codebases, exhaustive testing before every release is impossible. The
 ## Results
 
 - **42% reduction in critical bugs** reaching production
-- **56% reduction in low-quality AI behavior submissions** through Python batch validators with MLP/XGBoost
 - **60% improved code reusability** via Page Object pattern in C#/Python
 - **45% reduction in deployment cycle times**

@@ -1,7 +1,7 @@
 ---
 title: "SE-Lightweight U-Net for Breast Cancer Segmentation"
 category: "Data Science"
-description: "Published research: a lightweight U-Net with Squeeze-and-Excitation attention blocks for breast ultrasound image segmentation. Achieves 88.88% Dice and 81.26% mIoU with only 3.10M parameters and 0.72 GFLOPs."
+description: "Manuscript under review: a lightweight U-Net with Squeeze-and-Excitation attention blocks for breast ultrasound image segmentation. Achieves 88.88% Dice and 81.26% mIoU with only 3.10M parameters and 0.72 GFLOPs."
 stack:
   - Python
   - PyTorch
@@ -15,7 +15,7 @@ github: "https://github.com/maxwellqiu"
 
 ## Overview
 
-Published research conducted at the **Salehanil Lab, Concordia University**. The goal was to build a medical image segmentation model capable of near real-time breast cancer detection from ultrasound images, small enough for clinical deployment.
+Research conducted at the **Salehani Lab, Concordia University** (manuscript under review at *Computers in Biology and Medicine*; preprint on Research Square). The goal was to build a medical image segmentation model capable of efficient breast cancer segmentation from ultrasound images, small enough for clinical deployment.
 
 ## The Problem
 
