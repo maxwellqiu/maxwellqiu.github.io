@@ -16,7 +16,15 @@ import {
   Typewriter,
 } from 'animal-island-ui';
 import type { TagColor } from 'animal-island-ui';
-import { BriefcaseIcon, CodeIcon, MailIcon, MapPinIcon, StarfishIcon } from 'naive-icons';
+import {
+  BriefcaseIcon,
+  ChevronDownIcon,
+  CodeIcon,
+  LeafIcon,
+  MailIcon,
+  MapPinIcon,
+  StarfishIcon,
+} from 'naive-icons';
 import { featured, papers, person } from '../data/site';
 
 const statusColor: Record<string, TagColor> = {
@@ -40,21 +48,12 @@ const lines = [
 ];
 
 const leaves = [
-  { left: '8%', delay: '0s', dur: '15s', hue: '#8ac68a' },
-  { left: '27%', delay: '6s', dur: '18s', hue: '#e59266' },
-  { left: '52%', delay: '2.5s', dur: '16s', hue: '#d1da49' },
-  { left: '71%', delay: '9s', dur: '17s', hue: '#8ac68a' },
-  { left: '90%', delay: '4s', dur: '14s', hue: '#f7cd67' },
+  { left: '8%', delay: '0s', dur: '15s' },
+  { left: '27%', delay: '6s', dur: '18s' },
+  { left: '52%', delay: '2.5s', dur: '16s' },
+  { left: '71%', delay: '9s', dur: '17s' },
+  { left: '90%', delay: '4s', dur: '14s' },
 ];
-
-function Leaf({ color }: { color: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22">
-      <path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16Z" fill={color} stroke="#794f27" strokeWidth="1.6" strokeLinejoin="round" />
-      <path d="M5 19 15 9" stroke="#794f27" strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
-  );
-}
 
 function useReducedMotion() {
   const [reduce, setReduce] = useState(false);
@@ -80,6 +79,12 @@ export default function IslandHome() {
       next();
     }
   };
+  const onCharKey = (e: KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      jump();
+    }
+  };
   const jump = () => {
     if (reduce) return;
     setHop(false);
@@ -91,12 +96,12 @@ export default function IslandHome() {
       <div className="isl-page">
         <Background type="default" className="isl-band">
           <div className="isl-scene" aria-hidden="true">
-            <span className="isl-cloud isl-cloud--a" />
-            <span className="isl-cloud isl-cloud--b" />
-            <span className="isl-cloud isl-cloud--c" />
+            {['a', 'b', 'c'].map((k) => (
+              <span key={k} className={`isl-cloud isl-cloud--${k}`} />
+            ))}
             {leaves.map((l) => (
               <span key={l.left} className="isl-leaf" style={{ left: l.left, animationDelay: l.delay, animationDuration: l.dur }}>
-                <span className="isl-leaf-sway"><Leaf color={l.hue} /></span>
+                <span className="isl-leaf-sway"><LeafIcon size={24} /></span>
               </span>
             ))}
           </div>
@@ -112,12 +117,14 @@ export default function IslandHome() {
           <div className="isl-main isl-main--hero">
             <h1 className="isl-sr">{person.name}</h1>
             <div className="isl-stage">
-              <button type="button" className="isl-char" onClick={jump} aria-label="Make the avatar jump">
+              <span className="isl-char" role="button" tabIndex={0} onClick={jump} onKeyDown={onCharKey} aria-label="Make the avatar jump">
                 <span className={hop ? 'isl-char-body isl-char-body--hop' : 'isl-char-body'} onAnimationEnd={() => setHop(false)}>
-                  <Avatar src="/avatar.jpg" alt={`Cartoon portrait of ${person.name}`} size={176} />
+                  <span className="isl-char-ring">
+                    <Avatar src="/avatar.jpg" alt={`Cartoon portrait of ${person.name}`} size={176} />
+                  </span>
                 </span>
                 <span className="isl-char-shadow" />
-              </button>
+              </span>
 
               <div className="isl-talk">
                 <div className="isl-bubble" role="button" tabIndex={0} onClick={next} onKeyDown={onBubbleKey} aria-label="Next line">
@@ -128,7 +135,9 @@ export default function IslandHome() {
                       {lines[step]}
                     </Typewriter>
                   </p>
-                  <span className={typed || reduce ? 'isl-next isl-next--on' : 'isl-next'} />
+                  <span className={typed || reduce ? 'isl-next isl-next--on' : 'isl-next'} aria-hidden="true">
+                    <ChevronDownIcon size={22} />
+                  </span>
                 </div>
 
                 <div className="isl-tags">
@@ -170,7 +179,7 @@ export default function IslandHome() {
             </div>
           </section>
 
-          <Divider icon={<StarfishIcon size={22} color="#c9a87a" />} style={{ margin: '48px 0' }} />
+          <Divider icon={<StarfishIcon size={22} />} style={{ margin: '48px 0' }} />
 
           <section>
             <Title color="app-pink">Research</Title>

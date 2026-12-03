@@ -21,7 +21,7 @@ body { margin: 0; background: var(--animal-bg-color); }
 }
 .isl-pill:hover { transform: translateY(-2px); border-color: var(--animal-primary-color); }
 .isl-pill:focus-visible { outline: 3px solid var(--animal-primary-color); outline-offset: 2px; }
-.isl-pill--on { background: var(--animal-primary-color); border-color: var(--animal-primary-color); color: #fff; }
+.isl-pill--on { background: var(--animal-primary-color); border-color: var(--animal-primary-color); color: var(--animal-bg-color); }
 
 .isl-main { max-width: 1040px; margin: 0 auto; padding: 24px 40px 40px; color: var(--animal-text-color); font-family: var(--animal-font-family); }
 .isl-tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -49,73 +49,69 @@ body { margin: 0; background: var(--animal-bg-color); }
   .isl-pill { transition: none; }
 }
 
-/* ---------- island scene: clouds and falling leaves (decorative) ---------- */
+/* ---------- island scene: clouds and falling leaves (decorative, naive-icons) ----------
+   naive-icons keep their own ink and fills; all motion uses --animal-motion-ease. */
 .isl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .isl-scene { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 .isl-cloud {
   position: absolute; left: -220px; width: 150px; height: 44px; border-radius: 50px;
-  background: #fff; opacity: .85; animation: isl-drift linear infinite;
+  background: var(--animal-bg-color); animation: isl-drift var(--animal-motion-ease) infinite;
 }
-.isl-cloud::before, .isl-cloud::after { content: ''; position: absolute; background: #fff; border-radius: 50%; }
+.isl-cloud::before, .isl-cloud::after { content: ''; position: absolute; background: var(--animal-bg-color); border-radius: 50%; }
 .isl-cloud::before { width: 64px; height: 64px; left: 22px; top: -30px; }
 .isl-cloud::after { width: 48px; height: 48px; left: 72px; top: -20px; }
-.isl-cloud--a { top: 96px; animation-duration: 70s; animation-delay: -20s; }
-.isl-cloud--b { top: 200px; transform: scale(.7); animation-duration: 95s; animation-delay: -60s; opacity: .7; }
-.isl-cloud--c { top: 60px; transform: scale(.55); animation-duration: 120s; animation-delay: -95s; opacity: .6; }
+.isl-cloud--a { top: 70px; animation-duration: 70s; animation-delay: -20s; }
+.isl-cloud--b { top: 190px; scale: .7; animation-duration: 95s; animation-delay: -60s; }
+.isl-cloud--c { top: 40px; scale: .55; animation-duration: 120s; animation-delay: -95s; }
 @keyframes isl-drift { from { translate: 0 0; } to { translate: calc(100vw + 440px) 0; } }
 
-.isl-leaf { position: absolute; top: -40px; animation: isl-fall linear infinite both; opacity: 0; }
-.isl-leaf-sway { display: block; animation: isl-sway 3.2s ease-in-out infinite alternate; }
+.isl-leaf { position: absolute; top: -40px; line-height: 0; animation: isl-fall var(--animal-motion-ease) infinite both; opacity: 0; }
+.isl-leaf-sway { display: block; animation: isl-sway 3.2s var(--animal-motion-ease) infinite alternate; }
 @keyframes isl-fall {
   0% { translate: 0 0; opacity: 0; }
-  8% { opacity: .9; }
-  85% { opacity: .9; }
+  8% { opacity: 1; }
+  85% { opacity: 1; }
   100% { translate: -120px 520px; opacity: 0; }
 }
 @keyframes isl-sway { from { transform: translateX(-14px) rotate(-25deg); } to { transform: translateX(14px) rotate(35deg); } }
 
 /* ---------- the talking avatar ---------- */
 .isl-stage { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; }
-.isl-char { all: unset; display: grid; justify-items: center; gap: 6px; border-radius: 50%; }
-.isl-char:focus-visible { outline: 3px solid var(--animal-primary-color); outline-offset: 6px; }
-.isl-char-body { display: block; animation: isl-bob 2.6s ease-in-out infinite alternate; }
-.isl-char-body .animal-avatar { border: 4px solid #fff; box-shadow: var(--animal-shadow-base); }
-.isl-char-body--hop { animation: isl-hop .6s cubic-bezier(.34, 1.56, .64, 1); }
+.isl-char { display: grid; justify-items: center; gap: 6px; border-radius: 50%; outline: none; }
+.isl-char:focus-visible .isl-char-ring { border-color: var(--animal-primary-color); }
+.isl-char-body { display: block; animation: isl-bob 2.6s var(--animal-motion-ease) infinite alternate; }
+.isl-char-ring { display: block; line-height: 0; border: 4px solid var(--animal-bg-color); border-radius: 50%; }
+.isl-char-body--hop { animation: isl-hop var(--animal-motion-duration-slow) var(--animal-motion-ease); }
 .isl-char-shadow {
-  width: 120px; height: 14px; border-radius: 50%; background: rgba(121, 79, 39, .16);
-  animation: isl-shadow 2.6s ease-in-out infinite alternate;
+  width: 120px; height: 14px; border-radius: 50%; background: var(--animal-border-color);
+  animation: isl-shadow 2.6s var(--animal-motion-ease) infinite alternate;
 }
 @keyframes isl-bob { from { transform: translateY(0); } to { transform: translateY(-8px); } }
 @keyframes isl-shadow { from { transform: scaleX(1); } to { transform: scaleX(.86); } }
 @keyframes isl-hop {
-  0% { transform: translateY(0) scale(1, 1); }
-  20% { transform: translateY(0) scale(1.08, .9); }
-  55% { transform: translateY(-34px) scale(.96, 1.05); }
-  85% { transform: translateY(0) scale(1.05, .95); }
-  100% { transform: translateY(0) scale(1, 1); }
+  0% { transform: translateY(0); }
+  45% { transform: translateY(-26px); }
+  100% { transform: translateY(0); }
 }
 
 .isl-talk { display: grid; gap: 16px; }
 .isl-bubble {
-  position: relative; background: #fffdf5; border: 3px solid #e8dcc0; border-radius: 32px;
-  padding: 30px 32px 26px; box-shadow: var(--animal-shadow-base); outline: none;
-  animation: isl-pop .45s cubic-bezier(.34, 1.56, .64, 1) .2s both;
+  position: relative; background: var(--animal-bg-color); border: 3px solid var(--animal-border-color);
+  border-radius: 32px; padding: 30px 32px 26px; outline: none;
+  animation: isl-pop var(--animal-motion-duration-slow) var(--animal-motion-ease) .2s both;
 }
 .isl-bubble:focus-visible { border-color: var(--animal-primary-color); }
 .isl-bubble::before {
   content: ''; position: absolute; left: -17px; top: 50%; width: 28px; height: 28px; margin-top: -14px;
-  background: #fffdf5; border-left: 3px solid #e8dcc0; border-bottom: 3px solid #e8dcc0;
+  background: var(--animal-bg-color); border-left: 3px solid var(--animal-border-color); border-bottom: 3px solid var(--animal-border-color);
   transform: rotate(45deg); border-radius: 0 0 0 8px;
 }
 .isl-nametag { position: absolute; top: -20px; left: 28px; }
 .isl-says { margin: 0; font-size: 24px; font-weight: 800; line-height: 1.4; min-height: 2.8em; }
-.isl-next {
-  position: absolute; right: 26px; bottom: 14px; width: 0; height: 0; opacity: 0;
-  border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 11px solid #e59266;
-}
-.isl-next--on { opacity: 1; animation: isl-nudge .8s ease-in-out infinite alternate; }
+.isl-next { position: absolute; right: 22px; bottom: 10px; line-height: 0; opacity: 0; }
+.isl-next--on { opacity: 1; animation: isl-nudge .8s var(--animal-motion-ease) infinite alternate; }
 @keyframes isl-nudge { from { transform: translateY(0); } to { transform: translateY(5px); } }
-@keyframes isl-pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
+@keyframes isl-pop { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
 .isl-card .isl-source { font-size: 13px; font-weight: 700; opacity: .75; }
 
 @media (max-width: 860px) {
