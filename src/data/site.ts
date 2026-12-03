@@ -69,7 +69,7 @@ export const papers: Paper[] = [
     title: 'Lightweight U-Net for Breast Ultrasound Image Segmentation',
     venue: 'First author. Under review at Computers in Biology and Medicine.',
     status: 'under review',
-    note: 'Squeeze-and-Excitation blocks in a lightweight U-Net: 88.88% Dice and 81.26% mIoU with 3.10M parameters and 0.72 GFLOPs, above U-Net, Attention U-Net and a self-supervised baseline.',
+    note: 'Squeeze-and-Excitation blocks in a lightweight U-Net for breast ultrasound segmentation, compared with U-Net, Attention U-Net and a self-supervised baseline.',
     links: [
       { label: 'Preprint', href: 'https://www.researchsquare.com/article/rs-6768159/v1' },
       { label: 'Code', href: 'https://github.com/maxwellqiu/Lightweight_U-Net' },
