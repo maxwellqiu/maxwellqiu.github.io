@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PaperList from '../components/PaperList.astro';
+import { person, featured, papers } from '../data/site';
+
+const homePapers = papers.filter((p) => p.status !== 'working paper');
+---
+
+<Base title={person.name} description={person.headline}>
+  <section class="hero">
+    <img src="/profile.jpg" alt={person.name} width="200" height="200" />
+    <div>
+      <h1>{person.name}</h1>
+      <p class="headline">{person.headline}</p>
+      <p class="focus">{person.focus}</p>
+      <p class="focus">{person.location}</p>
+      <div class="contact">
+        {person.links.map((link) => <a href={link.href}>{link.label}</a>)}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">## featured</h2>
+    <div class="cards">
+      {featured.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">## research</h2>
+    <PaperList papers={homePapers} />
+    <p><a href="/projects">All projects and research</a></p>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .hero img { width: 200px; height: 200px; object-fit: cover; display: block; }
+  h1 { color: var(--green); font-size: 28px; margin: 0 0 6px; }
+  .headline { font-size: 24px; line-height: 1.35; margin: 8px 0 6px; font-weight: 600; }
+  .focus { font-family: var(--mono); font-size: 14px; color: var(--muted); margin: 0 0 4px; }
+  .contact { margin-top: 18px; font-family: var(--mono); font-size: 14px; display: flex; gap: 20px; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 24px; }
+    .hero img { width: 140px; height: 140px; }
+    h1 { font-size: 24px; }
+    .headline { font-size: 21px; }
+  }
+</style>

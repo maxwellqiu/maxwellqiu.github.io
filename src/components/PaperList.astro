@@ -1,0 +1,24 @@
+---
+import type { Paper } from '../data/site';
+
+interface Props {
+  papers: Paper[];
+  detailed?: boolean;
+}
+
+const { papers, detailed = false } = Astro.props;
+---
+
+<ul class="papers">
+  {papers.map((paper) => (
+    <li>
+      <span class="title">{paper.title}</span>
+      <span class="status">[{paper.status}]</span>
+      <div class="venue">{paper.venue}</div>
+      {detailed && <p class="note">{paper.note}</p>}
+      <div class="links">
+        {paper.links.map((link) => <a href={link.href}>{link.label}</a>)}
+      </div>
+    </li>
+  ))}
+</ul>
