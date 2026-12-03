@@ -76,7 +76,7 @@ export const papers: Paper[] = [
     ],
   },
   {
-    title: 'Backtested forecasts of national breast-cancer mortality against the WHO GBCI target',
+    title: 'Probabilistic forecasts of national progress towards the WHO Global Breast Cancer Initiative mortality target: a hierarchical Bayesian model with backtested validation',
     venue: 'Sole author. Submitted.',
     status: 'submitted',
     note: 'Extends the 2024 paper with rolling-origin backtests and a hierarchical Bayesian trend model, and reports where the model falls short.',
