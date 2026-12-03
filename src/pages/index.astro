@@ -23,7 +23,11 @@ const homePapers = papers.filter((p) => p.status !== 'working paper');
 
   <section>
     <h2 class="section-title">## featured</h2>
-    <div class="cards">
+    <pre class="run" data-run><span class="cmd"><span class="prompt">$</span> <span data-type>pytest featured/</span></span>
+<span class="line" data-step>collected {featured.length} items</span>
+<span class="line" data-step>featured/ <span class="run-ticks">{featured.map(() => <span class="run-tick" data-dot>.</span>)}</span></span>
+<span class="line pass" data-step>{featured.length} passed in 0.42s</span></pre>
+    <div class="cards" data-cards>
       {featured.map((project) => <ProjectCard project={project} />)}
     </div>
   </section>
@@ -48,6 +52,34 @@ const homePapers = papers.filter((p) => p.status !== 'working paper');
   .focus { font-family: var(--mono); font-size: 14px; color: var(--muted); margin: 0 0 4px; }
   .contact { margin-top: 18px; font-family: var(--mono); font-size: 14px; display: flex; gap: 20px; }
 
+  /* The one animation on the site: a short pytest run over the featured
+     projects. Without JS or with reduced motion, the finished run is shown. */
+  .run {
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin: -6px 0 22px;
+    white-space: pre-wrap;
+  }
+  .run .prompt, .run .run-tick, .run .pass { color: var(--green); }
+  .run.is-running [data-step],
+  .run.is-running [data-dot] { visibility: hidden; }
+  .run.is-running [data-step].shown,
+  .run.is-running [data-dot].shown { visibility: visible; }
+  .run .caret {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    margin-left: 2px;
+    vertical-align: -0.2em;
+    background: var(--green);
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  :global(.card) { transition: border-color 0.7s ease-out; }
+  :global(.card.flash) { border-color: var(--green); transition: none; }
+
   @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; gap: 24px; }
     .hero img { width: 140px; height: 140px; }
@@ -55,3 +87,53 @@ const homePapers = papers.filter((p) => p.status !== 'working paper');
     .headline { font-size: 21px; }
   }
 </style>
+
+<script>
+  const run = document.querySelector<HTMLElement>('[data-run]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seen = sessionStorage.getItem('pytest-run-seen') === '1';
+
+  if (run && !reduce && !seen) {
+    const typed = run.querySelector<HTMLElement>('[data-type]')!;
+    const steps = [...run.querySelectorAll<HTMLElement>('[data-step]')];
+    const dots = [...run.querySelectorAll<HTMLElement>('[data-dot]')];
+    const cards = [...document.querySelectorAll<HTMLElement>('[data-cards] .card')];
+    const command = typed.textContent ?? '';
+    const caret = document.createElement('span');
+    caret.className = 'caret';
+
+    run.classList.add('is-running');
+    typed.textContent = '';
+    typed.after(caret);
+
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+    const play = async () => {
+      sessionStorage.setItem('pytest-run-seen', '1');
+      for (const ch of command) {
+        typed.textContent += ch;
+        await wait(45);
+      }
+      await wait(250);
+      caret.remove();
+      steps[0].classList.add('shown');
+      await wait(200);
+      steps[1].classList.add('shown');
+      for (const [i, dot] of dots.entries()) {
+        await wait(320);
+        dot.classList.add('shown');
+        cards[i]?.classList.add('flash');
+        requestAnimationFrame(() => requestAnimationFrame(() => cards[i]?.classList.remove('flash')));
+      }
+      await wait(300);
+      steps[2].classList.add('shown');
+    };
+
+    new IntersectionObserver((entries, observer) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        observer.disconnect();
+        play();
+      }
+    }, { threshold: 0.6 }).observe(run);
+  }
+</script>
