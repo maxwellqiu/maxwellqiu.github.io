@@ -24,7 +24,7 @@ Existing segmentation models like Attention U-Net are accurate but computational
 ## Approach
 
 - Integrated **Squeeze-and-Excitation (SE) attention blocks** into a lightweight U-Net backbone to improve channel-wise feature recalibration
-- Preprocessed the **BUS-BRA dataset** (2,000 files) with Python and Albumentations for augmentation diversity
+- Preprocessed the **BUS-BRA dataset** with Python and Albumentations for augmentation diversity
 - Containerized the entire ETL pipeline in **Docker** for reproducibility
 - Executed training as **Kubernetes Jobs** with resource requests/limits for parallel, reproducible runs
 - Implemented a **hybrid loss function (BCE + Dice)** to improve optimization stability
@@ -38,7 +38,7 @@ Existing segmentation models like Attention U-Net are accurate but computational
 | Parameters | 3.10M |
 | GFLOPs | 0.72 |
 
-Outperformed U-Net, Attention U-Net, and SSL baselines. False positives reduced by 2% over baseline.
+Outperformed U-Net, Attention U-Net, and SSL baselines.
 
 ## Publication
 

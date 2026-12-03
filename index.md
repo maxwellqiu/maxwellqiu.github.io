@@ -54,7 +54,7 @@ I'm based in **Montreal, QC**, holding a B.A. in Joint Major Data Science from *
 </div>
 
 <div style="background: #16213e; border: 1px solid #2a2a4a; border-left: 3px solid #63b3ed; border-radius: 8px; padding: 1.25rem;">
-  <div style="font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.1em; color: #63b3ed; margin-bottom: 0.5rem;">MIT Vogelsberger Lab · 2024</div>
+  <div style="font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.1em; color: #63b3ed; margin-bottom: 0.5rem;">MIT Vogelsberger Lab · 2023</div>
   <div style="font-weight: 700; margin-bottom: 0.5rem;">Breast Cancer Probability Prediction</div>
   <div style="font-size: 0.88em; color: #a0a0b0;">Applied SVR, polynomial regression, and shallow NNs on a 100,000-population WHO dataset.</div>
 </div>
@@ -70,7 +70,7 @@ I'm based in **Montreal, QC**, holding a B.A. in Joint Major Data Science from *
 <div style="display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.25rem;">
   <div style="min-width: 44px; height: 44px; background: #0f3460; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2em;">🎮</div>
   <div>
-    <div style="font-weight: 700;">Unity Technologies <span style="color:#a0a0b0; font-weight:400; font-size:0.9em;">· May 2022 – May 2023</span></div>
+    <div style="font-weight: 700;">Unity Technologies <span style="color:#a0a0b0; font-weight:400; font-size:0.9em;">· May 2022 – Feb 2023</span></div>
     <div style="font-size: 0.88em; color: #a0a0b0;">Predictive risk models that cut critical bugs by 42%. Python/C# automation frameworks with 60% better code reuse.</div>
   </div>
 </div>
