@@ -6,7 +6,7 @@ export const person = {
   name: 'Wenyang (Maxwell) Qiu',
   headline: 'I build LLM-powered tools and test whether they hold up.',
   focus: 'test automation · LLM evaluation · machine learning',
-  location: 'Montreal, QC',
+  location: 'Toronto, ON',
   links: [
     { label: 'GitHub', href: 'https://github.com/maxwellqiu' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/wenyangmaxwellqiu/' },
