@@ -1,0 +1,55 @@
+/* PROTOTYPE styles around animal-island-ui components. Tokens only, no raw colours
+   except where the library has no token. */
+body { margin: 0; background: var(--animal-bg-color); }
+.isl-page { min-height: 100vh; background: var(--animal-bg-color); }
+.isl-band { padding-bottom: 0; }
+.isl-main--hero { padding-bottom: 32px; }
+.isl-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  flex-wrap: wrap; padding: 18px 40px; font-family: var(--animal-font-family);
+}
+.isl-home { color: var(--animal-text-color); font-weight: 800; font-size: 18px; text-decoration: none; }
+.isl-top nav { display: flex; gap: 8px; }
+.isl-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 16px; border-radius: 50px; text-decoration: none; font-weight: 700;
+  color: var(--animal-text-color); border: var(--animal-border-width) solid var(--animal-border-color);
+  background: var(--animal-bg-color);
+  transition: transform var(--animal-motion-duration-fast) var(--animal-motion-ease),
+              border-color var(--animal-motion-duration-fast) var(--animal-motion-ease);
+}
+.isl-pill:hover { transform: translateY(-2px); border-color: var(--animal-primary-color); }
+.isl-pill:focus-visible { outline: 3px solid var(--animal-primary-color); outline-offset: 2px; }
+.isl-pill--on { background: var(--animal-primary-color); border-color: var(--animal-primary-color); color: #fff; }
+
+.isl-main { max-width: 1040px; margin: 0 auto; padding: 24px 40px 40px; color: var(--animal-text-color); font-family: var(--animal-font-family); }
+.isl-hero { display: grid !important; grid-template-columns: auto 1fr; gap: 36px; align-items: center; padding: 32px !important; }
+.isl-headline { font-size: 26px; font-weight: 800; line-height: 1.35; margin: 18px 0 14px; min-height: 2.7em; }
+.isl-tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.isl-where { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; margin-left: 6px; }
+.isl-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+.isl-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 24px; }
+.isl-card { display: flex !important; flex-direction: column; gap: 10px; }
+.isl-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 26px; }
+.isl-source { font-size: 13px; font-weight: 700; opacity: 0.75; }
+.isl-card h3, .isl-paper h3 { font-size: 18px; font-weight: 800; line-height: 1.3; margin: 0; }
+.isl-card p { margin: 0; font-size: 15px; line-height: 1.6; flex: 1; }
+.isl-pass { opacity: 0; transform: scale(0.6); transition: opacity var(--animal-motion-duration-slow) var(--animal-motion-ease), transform var(--animal-motion-duration-slow) cubic-bezier(.34, 1.56, .64, 1); }
+.isl-pass--on { opacity: 1; transform: scale(1); }
+.isl-text-link { color: var(--animal-primary-color-active); font-weight: 800; }
+
+.isl-papers { display: grid; gap: 16px; margin-top: 24px; }
+.isl-paper { display: flex !important; flex-direction: column; gap: 6px; align-items: flex-start; }
+.isl-venue { margin: 0; opacity: 0.8; }
+.isl-paper-links { display: flex; gap: 16px; }
+
+@media (max-width: 860px) {
+  .isl-top { padding: 14px 20px; }
+  .isl-main { padding: 16px 20px 32px; }
+  .isl-hero { grid-template-columns: 1fr; justify-items: start; }
+  .isl-cards { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .isl-pass, .isl-pill { transition: none; }
+}
